@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二次会OP 素材一覧</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+/* VOICE: 作る人に渡す、気持ちよく使える素材棚
+   IDEA: 編集室のラッシュ（撮って出しの素材）カードを並べた棚
+   PICTURE: 縦長のプレビュー動画そのものが主役。カードのグリッドが画面を埋める
+   COLOUR: 白い紙に黒インク、ダウンロードの朱色、透過の青。夜は墨色の机
+   TYPE: Zen Kaku Gothic New 700 見出し + 同書体 400 本文 */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f2ee,#16171a);--card:light-dark(#fff,#202226);--ink:light-dark(#1d1d1f,#ecebe8);
+  --sub:light-dark(#6b6964,#a3a19c);--line:light-dark(#e2dfd8,#34363b);--on:#e04a2f;--mat:#2f7de1;
+  --chip:light-dark(#efece6,#2b2d32);--head:light-dark(#fffdf9ee,#1b1c1fee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Zen Kaku Gothic New",system-ui,"Hiragino Sans","Yu Gothic UI",sans-serif;overflow-x:clip}
+header{position:sticky;top:0;z-index:5;background:var(--head);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(2vw,14px);display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0;font-weight:700}
+.stat{font-size:13px;color:var(--sub)}
+.stat b{color:var(--ink);font-variant-numeric:tabular-nums}
+select{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
+.intro{padding:14px max(2vw,14px) 0;font-size:14px;max-width:920px}
+.intro p{margin:0 0 6px}
+.intro .sub{color:var(--sub);font-size:13px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px;padding:14px max(2vw,14px) 60px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card.got{border-color:var(--mat)}
+.vid{background:#0d0d0d;display:flex;justify-content:center}
+video{height:300px;max-width:100%;display:block}
+.body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:7px;font-size:13px;flex:1}
+.title{font-weight:700;font-size:15px;line-height:1.35}
+.no{color:var(--sub);font-weight:400;margin-right:4px;font-variant-numeric:tabular-nums}
+.meta{color:var(--sub);font-size:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{padding:1px 8px;border-radius:10px;background:var(--chip);font-size:12px}
+.k-動き{color:#c2411f}.k-セリフ{color:#2265c0}.k-表情{color:#8a3bb8}
+.star{color:#d99a00;letter-spacing:1px}
+.reason{line-height:1.5;flex:1}
+.dl{display:flex;flex-direction:column;gap:6px}
+.dl a{display:flex;justify-content:space-between;align-items:center;gap:8px;text-decoration:none;font-size:14px;min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);color:var(--ink);background:var(--chip)}
+.dl a.main{background:var(--on);border-color:var(--on);color:#fff}
+.dl a.alpha{border-color:var(--mat);color:var(--mat);background:transparent}
+.dl a small{opacity:.85;font-size:12px;white-space:nowrap}
+.dl .none{font-size:12px;color:var(--sub)}
+label.got{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--sub);cursor:pointer;min-height:32px}
+label.got input{width:18px;height:18px;accent-color:var(--mat)}
+a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mat);outline-offset:2px}
+.empty{grid-column:1/-1;color:var(--sub);padding:40px 0;text-align:center}
+@media(max-width:600px){video{height:260px}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+</head>
+<body>
+<header>
+  <h1>二次会OP 素材一覧</h1>
+  <span class="stat">素材 <b id="nAll">0</b>（表示中 <b id="nShow">0</b>）・透過版あり <b id="nMat">0</b></span>
+  <select id="fKind" aria-label="種類で絞り込む">
+    <option value="">種類：すべて</option><option>動き</option><option>セリフ</option><option>表情</option><option>その他</option>
+  </select>
+  <select id="fMore" aria-label="そのほかの絞り込み">
+    <option value="">すべて</option><option value="mat">透過版があるものだけ</option><option value="s4">おすすめ★4以上</option><option value="nogot">まだチェックしていないもの</option>
+  </select>
+</header>
+<section class="intro">
+  <p>OP映像用の素材です。プレビュー（画質を落とした短い版）を見て、使えそうなものをダウンロードしてください。</p>
+  <p class="sub">「本編」は元の画質で切り出した mp4（音声あり）。「透過版」は人物だけを残して背景を透明にした ProRes 4444 の mov（音声あり）で、Premiere・After Effects・Final Cut・DaVinci などでそのまま重ねられます。透過版は写っている人を全員残すので、二人以外が写り込んでいることがあります。ダウンロードは Google ドライブが開くので、右上の保存ボタン（↓）から保存してください。プレビューは音なしで始まるので、セリフは音を出して確かめてください。★はおすすめ度です。「ダウンロード済み」のチェックはこのブラウザにだけ残ります。</p>
+</section>
+<main id="grid"></main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const KEY = 'op-friend-got-v1';
+let items = [], got = {};
+try { got = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { got = {}; }
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} };
+const dlUrl = id => 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(id);
+const sec = x => (x.end - x.start).toFixed(1) + '秒';
+
+function card(x){
+  const el = document.createElement('article');
+  el.className = 'card' + (got[x.id] ? ' got' : '');
+  el.innerHTML = `
+    <div class="vid"><video controls loop muted playsinline preload="none"></video></div>
+    <div class="body">
+      <div class="title"><span class="no"></span><span class="t"></span></div>
+      <div class="meta"><span class="tag"></span><span class="star"></span><span class="len"></span></div>
+      <div class="reason"></div>
+      <div class="dl"></div>
+      <label class="got"><input type="checkbox"> ダウンロード済み</label>
+    </div>`;
+  const v = el.querySelector('video');
+  v.src = 'previews/' + encodeURIComponent(x.id) + '.mp4';
+  v.addEventListener('mouseenter', () => { v.play().catch(() => {}); });
+  el.querySelector('.no').textContent = String(x.no).padStart(3, '0');
+  el.querySelector('.t').textContent = x.title;
+  const tag = el.querySelector('.tag'); tag.textContent = x.kind; tag.classList.add('k-' + x.kind);
+  el.querySelector('.star').textContent = '★'.repeat(x.score || 0);
+  el.querySelector('.len').textContent = sec(x);
+  el.querySelector('.reason').textContent = x.reason;
+  const dl = el.querySelector('.dl');
+  const link = (cls, label, id, mb) => {
+    const a = document.createElement('a');
+    a.className = cls; a.href = dlUrl(id); a.target = '_blank'; a.rel = 'noopener';
+    const s = document.createElement('span'); s.textContent = label;
+    const m = document.createElement('small'); m.textContent = mb ? mb + 'MB' : '';
+    a.append(s, m); dl.appendChild(a);
+  };
+  if (x.clip_id) link('main', '本編をダウンロード（mp4）', x.clip_id, x.clip_mb);
+  if (x.matte_id) link('alpha', '透過版をダウンロード（mov）', x.matte_id, x.matte_mb);
+  if (!x.clip_id && !x.matte_id) { const n = document.createElement('div'); n.className = 'none'; n.textContent = 'ダウンロード準備中'; dl.appendChild(n); }
+  const cb = el.querySelector('.got input');
+  cb.checked = !!got[x.id];
+  cb.onchange = () => { if (cb.checked) got[x.id] = 1; else delete got[x.id]; keep(); el.classList.toggle('got', cb.checked); };
+  return el;
+}
+
+function render(){
+  const k = $('#fKind').value, m = $('#fMore').value;
+  const show = items.filter(x => (!k || x.kind === k) && (m !== 'mat' || x.matte_id) && (m !== 's4' || (x.score || 0) >= 4) && (m !== 'nogot' || !got[x.id]));
+  const g = $('#grid'); g.textContent = '';
+  for (const x of show) g.appendChild(card(x));
+  if (!show.length) { const e = document.createElement('p'); e.className = 'empty'; e.textContent = '条件に合う素材はありません'; g.appendChild(e); }
+  $('#nShow').textContent = show.length;
+}
+
+fetch('items.json').then(r => r.json()).then(d => {
+  items = d;
+  $('#nAll').textContent = items.length;
+  $('#nMat').textContent = items.filter(x => x.matte_id).length;
+  render();
+}).catch(() => { $('#grid').textContent = '素材の一覧を読み込めませんでした。ページを再読み込みしてください。'; });
+$('#fKind').onchange = render;
+$('#fMore').onchange = render;
+}
+</script>
+</body>
+</html>
