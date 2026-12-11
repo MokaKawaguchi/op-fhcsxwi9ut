@@ -3652,5 +3652,61 @@
 "matte_id": "1QhVugUMdtyRabLi80ygEd4PnoI58mDn6",
 "matte_mb": 52.3,
 "photo": true
+},
+{
+"id": "scene01_000",
+"no": 259,
+"title": "「もっと熱くなれ」と煽る",
+"kind": "セリフ",
+"reason": "黒背景で黒Tシャツの人が拳を握って「そうだ、もっと熱くなれ」「もっともっといってみろ」「せーの」と煽る。最後は腰に手を当てて待つ。会場の掛け声に使える",
+"score": 5,
+"start": 0.8,
+"end": 25.8,
+"clip_id": "1Orz-PZhmEHdt8jpAy-Fdz5oFuEfhGxVO",
+"clip_mb": 3.8,
+"matte_id": "1-Xmt3nV1Tv11s9abU-yONpfr5Fv79XrH",
+"matte_mb": 160.5
+},
+{
+"id": "scene02_000",
+"no": 260,
+"title": "「腹から声を出せ」と煽る",
+"kind": "セリフ",
+"reason": "黒背景で「お前の実力はそんなもんか」「もっと声を出せ」「腹から声を出せ」「いけ、せーの」。前のめりで煽ってから腰に手を当てて耳を傾けるポーズ",
+"score": 5,
+"start": 0.9,
+"end": 23.6,
+"clip_id": "1LAs4HgF9pokbAxiUWckGnAPxhOx9Utyk",
+"clip_mb": 3.6,
+"matte_id": "1s57cQoJGrwYUv6SlBenQV4dQ0aE8dcnT",
+"matte_mb": 165.7
+},
+{
+"id": "scene03_000",
+"no": 261,
+"title": "「ラスト1回声出せ」と煽る",
+"kind": "セリフ",
+"reason": "黒背景で膝に手をついて「いいぞその調子だ、まだまだいけるぞ」「さあラスト1回声出せ、せーの」。そのまま前かがみで待つ",
+"score": 4,
+"start": 0.7,
+"end": 18.9,
+"clip_id": "1y-ejKebTUo0AW81Lze7mFzTWCCJhFTER",
+"clip_mb": 2.6,
+"matte_id": "1Mle52iUBiXtWiG5gOcDICQa3OMwXYfed",
+"matte_mb": 123.4
+},
+{
+"id": "ending_000",
+"no": 262,
+"title": "「今日からお前は富士山だ」",
+"kind": "セリフ",
+"reason": "黒背景で手を合わせて「おめでとう、君はもう全部なんでもできる」「今日からお前は富士山だ」「never give up」とガッツポーズ。締めに使える",
+"score": 5,
+"start": 0.5,
+"end": 18.4,
+"clip_id": "1nPVsXTv_QOISqhz6vseHzTVLSWmA6iix",
+"clip_mb": 1.8,
+"matte_id": "1RMHOTcUWAD9LJ7DaSvaVWWcA9ho5zdbo",
+"matte_mb": 97.2
 }
 ]
