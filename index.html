@@ -27,6 +27,10 @@ select{font:inherit;font-size:16px;padding:6px 10px;border-radius:8px;border:1px
 .intro{padding:14px max(2vw,14px) 0;font-size:14px;max-width:920px}
 .intro p{margin:0 0 6px}
 .intro .sub{color:var(--sub);font-size:13px}
+.bulk{margin:10px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.bulk b{display:block;margin-bottom:4px}
+.bulk ul{margin:4px 0;padding-left:1.2em}
+.bulk a{color:inherit;font-weight:700}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:14px;padding:14px max(2vw,14px) 60px}
 .card{background:var(--card);border:2px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .card.got{border-color:var(--mat)}
@@ -67,7 +71,18 @@ a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(-
 </header>
 <section class="intro">
   <p>OP映像用の素材です。プレビュー（画質を落とした短い版）を見て、使えそうなものをダウンロードしてください。</p>
-  <p class="sub">「本編」は元の画質で切り出した mp4（音声あり）。「透過版」は人物だけを残して背景を透明にした ProRes 4444 の mov（音声あり）で、Premiere・After Effects・Final Cut・DaVinci などでそのまま重ねられます。「写真」は元の写真（jpg）と、人物だけを切り抜いた透過 png です。「連写」と書いたものは番号順に並べるとコマ撮りになります。透過版は写っている人を全員残すので、二人以外が写り込んでいることがあります。ダウンロードボタンを押すと Google ドライブからそのまま保存されます。大きいファイル（透過版など）は「ウイルス スキャンを実行できません」という画面が出るので、「このままダウンロード」を押してください（中身はこちらで書き出した動画なので大丈夫です）。プレビューは音なしで始まるので、セリフは音を出して確かめてください。★はおすすめ度です。「ダウンロード済み」のチェックはこのブラウザにだけ残ります。</p>
+  <div class="bulk">
+    <b>まとめてダウンロードしたいとき</b>
+    <a href="https://drive.google.com/drive/folders/1CSw9gfcKGOiYunsE2c0BA2-VY6Lcimab" target="_blank" rel="noopener">Google ドライブの素材フォルダ（全部）</a>を開いて、フォルダを右クリック →「ダウンロード」で zip にまとめて保存できます。ファイル名の先頭の番号はこのページの番号と同じです。
+    <ul>
+      <li><a href="https://drive.google.com/drive/folders/13OC4CkV9lwSGgIUlOxN-BaZw8tKcadWF" target="_blank" rel="noopener">本編</a>（mp4・約4GB）</li>
+      <li><a href="https://drive.google.com/drive/folders/13NqutvKH2TFnZo8CXfskE3tPYNm7WUgJ" target="_blank" rel="noopener">透過</a>（mov・約26GB。とても大きいので必要なものだけ取るのがおすすめ）</li>
+      <li><a href="https://drive.google.com/drive/folders/1IBVENtAgNolCk4lWKwq4SfXUKAp2VvM2" target="_blank" rel="noopener">写真</a>（jpg）</li>
+      <li><a href="https://drive.google.com/drive/folders/1x_uxjPHwsIg-NnqWtdPRPE4nP3oZsuDS" target="_blank" rel="noopener">写真_透過</a>（png）</li>
+    </ul>
+    <span class="sub">大きいフォルダは Google ドライブが 2GB ごとの zip に分けて、何回かに分けてダウンロードされます。</span>
+  </div>
+  <p class="sub">「本編」は元の画質で切り出した mp4（音声あり）。「透過版」は人物だけを残して背景を透明にした ProRes 4444 の mov（音声あり）で、Premiere・After Effects・Final Cut・DaVinci などでそのまま重ねられます。「写真」は元の写真（jpg）と、人物だけを切り抜いた透過 png です（犬や自転車が主役の写真は一緒に残しています）。「連写」と書いたものは番号順に並べるとコマ撮りになります。透過版は写っている人を全員残すので、二人以外が写り込んでいることがあります。ダウンロードボタンを押すと Google ドライブからそのまま保存されます。大きいファイル（透過版など）は「ウイルス スキャンを実行できません」という画面が出るので、「このままダウンロード」を押してください（中身はこちらで書き出した動画なので大丈夫です）。プレビューは音なしで始まるので、セリフは音を出して確かめてください。★はおすすめ度です。「ダウンロード済み」のチェックはこのブラウザにだけ残ります。</p>
 </section>
 <main id="grid"></main>
 <script>
